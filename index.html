@@ -1,0 +1,369 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lee Tibbetts, Visual Effects Artist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--fg:#b09566;--mute:#8a7650;--key:#d6bb82;--bright:#ecd9ab;--steel:#1b1710;--line:#ffffff17}
+*{box-sizing:border-box}html{scroll-behavior:smooth}section{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,Arial,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(4%,3%)}100%{transform:translate(0,0)}}
+.w{max-width:1200px;margin:auto;padding-inline:24px}
+a{color:var(--key)}a:focus-visible,button:focus-visible,.reel:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:18px max(24px,calc((100% - 1152px)/2));transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:#000000c2;backdrop-filter:blur(14px);border-color:var(--line)}
+nav a{color:var(--fg);text-decoration:none;font-size:.85rem;opacity:.75}nav a:hover{opacity:1;color:var(--key)}
+
+.hero{position:relative;margin-bottom:0;min-height:max(400px,50vh);display:flex;align-items:flex-end;background:radial-gradient(ellipse 60% 55% at 50% 42%,var(--steel),transparent 70%),radial-gradient(ellipse 50% 40% at 50% 95%,#b0956618,transparent 70%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--bg) 2%,transparent 42%)}
+.hero .w{will-change:transform;text-align:center;margin-bottom:0;position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:48px}
+h1{margin:0 auto;width:fit-content;max-width:100%;font-weight:800;text-transform:uppercase;font-stretch:125%;font-size:clamp(2.1rem,5vw,4rem);line-height:1;letter-spacing:-.015em;animation:title 1.8s .5s cubic-bezier(.16,1,.3,1) both}
+h1 .role{display:block;width:fit-content;margin-inline:auto;font-stretch:100%;text-transform:none;letter-spacing:.01em;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.3;font-weight:500;color:var(--bright);margin-top:12px}
+.wd{display:inline-block;white-space:nowrap}.ch{display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@supports(animation-timeline:scroll()){.hero .w{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 64vh}}
+@keyframes drift{to{transform:translateY(min(8vh,64px))}}
+@keyframes title{from{opacity:0;letter-spacing:.06em;filter:blur(12px)}}
+.hero p{max-width:72ch;font-size:.85rem;line-height:1.4;color:var(--fg);margin:12px auto 0;animation:fade 1.4s 1.2s both}
+@keyframes fade{from{opacity:0}}
+.bar{position:absolute;left:0;right:0;height:50%;background:#000;z-index:10;animation:open 1.5s .15s cubic-bezier(.77,0,.18,1) forwards;pointer-events:none}
+.bar.t{top:0;transform-origin:top}.bar.b{bottom:0;transform-origin:bottom}
+@keyframes open{to{transform:scaleY(.07);opacity:0}}
+
+h2{color:var(--bright);text-align:center;text-transform:uppercase;font-stretch:100%;font-weight:700;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.1;margin:0 0 28px;letter-spacing:.02em}
+section{padding-top:64px}
+.head{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap}
+
+ul{list-style:none;padding:0;margin:0}
+.reels{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border-block:1px solid var(--line);padding-block:24px}
+.reel{--n:6;--g:18px;position:relative;min-width:0}
+.track{display:flex;gap:var(--g);overflow-x:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:20px 12px;margin:-8px -12px;scroll-padding-inline:12px}
+.track::-webkit-scrollbar{display:none}
+/* Touchscreens: let a finger swipe each poster row; vertical swipes still scroll the page. */
+@media(any-pointer:coarse){.track{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}}
+.track.gliding{scroll-snap-type:none}
+.track .film{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n));min-width:0;scroll-snap-align:start;transition:opacity .4s}
+.arrow{position:absolute;z-index:3;top:34%;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:#000000e0;color:var(--fg);font:26px/1 Arial,sans-serif;padding:0 0 4px;cursor:pointer;opacity:.85}
+.arrow:disabled{opacity:.25;cursor:default;border-color:#ffffff40;color:var(--fg)}.arrow:hover:not(:disabled){border-color:var(--key);color:var(--key);opacity:1}.prev{left:-52px}.next{right:-52px}
+@media(max-width:1319px){.reels{padding-inline:44px}.prev{left:-44px}.next{right:-44px}}
+@media(max-width:960px){.reel{--n:4}}
+@media(hover:hover){.track:hover .film{opacity:.5}.track:hover .film:hover{opacity:1}.film:hover .slot{filter:none;transform:translateY(-6px) scale(1.07);box-shadow:0 24px 50px -12px #000,0 0 16px -2px #e8c67566,0 0 40px -8px #d6bb8266}.film:hover .slot img{filter:none}}
+.film{position:relative}
+@media(hover:hover){.frameglow{position:absolute;z-index:2;top:-4.5px;left:-4.5px;right:-4.5px;box-sizing:content-box;height:9px;padding-top:150%;pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .4s}
+.film:hover .frameglow{transform:translateY(-6px) scale(1.07);opacity:.75}
+.frameglow b,.frameglow u{position:absolute;inset:3.5px;border-radius:4px}
+.frameglow b{filter:drop-shadow(0 0 3px #ffe9a8cc) drop-shadow(0 0 9px #e8b955b3)}
+.frameglow u{inset:0;padding:2px;background:conic-gradient(from var(--spin),transparent 0 66%,#e8c67500 68%,#e8c675aa 84%,#fffbea 93%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.film:hover .frameglow u{animation:orbit 3.5s linear infinite}}
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes orbit{to{--spin:360deg}}
+.slot{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:linear-gradient(160deg,#1d3039,#0b0f12 55%,#2a1b10);border:1px solid var(--fg);filter:brightness(var(--dim,1));transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s,filter .2s}
+.slot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff14;pointer-events:none}
+.ph{height:100%;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.ph strong{font-stretch:75%;font-weight:800;font-size:1.05rem;line-height:1.05;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+.ph .y{order:2;color:var(--key);font-size:.8rem}.ph code{display:none}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.05);transition:filter .4s}
+h3{color:var(--bright);text-align:center;text-transform:uppercase;font-stretch:112%;font-size:.74rem;margin:14px 0 4px;line-height:1.3;font-weight:750;letter-spacing:.02em}.film p{text-align:center;margin:0;color:var(--mute);font-size:.76rem;line-height:1.45}
+
+
+#films{padding-top:32px}#studios{padding-bottom:0}#skills{padding-bottom:120px}
+.studios{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding-block:28px;border-block:1px solid var(--line)}
+.studios li{display:flex;align-items:center;min-height:28px;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em;color:var(--fg);transition:color .3s}.studios li:hover{color:var(--key)}
+.studios img{height:24px;max-width:100px;object-fit:contain}
+.studios li a{color:inherit;text-decoration:none;display:flex;align-items:center}
+.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding-block:28px;border-block:1px solid var(--line);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em;color:var(--fg)}
+.skills li{transition:color .3s}.skills li:hover{color:var(--key)}
+
+@supports(animation-timeline:view()){h2{animation:wipe linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+@supports not (animation-timeline:view()){.wipe-js h2{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.16,1,.3,1)}.wipe-js h2.in{clip-path:inset(0 0 0 0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+@media(max-width:720px){nav{gap:18px;justify-content:center}.hero .w{padding-bottom:40px}.reel{--n:4;--g:8px}.reels{padding-inline:0}.arrow{top:auto;bottom:-6px;position:static;margin:0 8px 0 0}.reel{display:flex;flex-wrap:wrap;justify-content:center}.track{order:-1;width:calc(100% + 12px);padding-inline:6px;margin-inline:-6px;scroll-padding-inline:6px}.ph{padding:8px 6px;gap:4px}.ph strong{font-size:.6rem}.ph .y{font-size:.58rem}h3{font-size:.56rem;margin-top:8px;overflow-wrap:break-word;hyphens:auto}.film p{font-size:.58rem;line-height:1.35;overflow-wrap:break-word}section{padding-top:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::after{animation:none}.film.copy{display:none}}
+/* Phones: tapping a poster opens a larger view. */
+.zoom{--w:min(84vw,calc((100vh - 190px)*2/3));--w:min(84vw,calc((100dvh - 190px)*2/3));width:var(--w);max-width:none;max-height:none;padding:0;border:0;background:none;color:var(--fg);overflow:visible;text-align:center}
+.zoom[open]{animation:pop .3s cubic-bezier(.16,1,.3,1)}
+.zoom::backdrop{background:#000000e6;backdrop-filter:blur(8px)}
+.zoom .slot{width:100%;cursor:default;box-shadow:0 24px 60px -12px #000,0 0 40px -8px #d6bb8266}.zoom .slot img{filter:none}
+.zoom .ph{padding:24px 20px;gap:12px}.zoom .ph strong{font-size:1.6rem}.zoom .ph .y{font-size:1rem}
+.zoom h3,.zoom p{position:relative}.zoom h3{font-size:.9rem;margin-top:16px}.zoom p{margin:0;color:var(--mute);font-size:.85rem}
+.zoom button{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:#000;color:var(--key);font:24px/1 Arial,sans-serif;cursor:pointer}
+@media(max-height:500px){.zoom{--w:calc((100vh - 40px)*2/3);--w:calc((100dvh - 40px)*2/3)}.zoom h3,.zoom p{display:none}.zoom .ph strong{font-size:1.1rem}}
+html:has(.zoom[open]){overflow:hidden}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.zoom[open]{animation:none}}
+</style><script>if(!(window.CSS&&CSS.supports&&CSS.supports("animation-timeline","view()")))document.documentElement.classList.add("wipe-js")</script></head><body>
+<nav><a href="#films">Shows</a><a href="#more">Episodic</a><a href="#studios">Studios</a><a href="#skills">Skills</a><a href="mailto:lee.tibbetts.vfx@gmail.com">Contact</a></nav>
+<header class="hero"><div class="bar t"></div><div class="bar b"></div><div class="w"><h1><span class="name">Lee</span> <span class="name">Tibbetts</span> <span class="role">Senior Visual Effects Modeler</span></h1>
+<p>With over 25 years of industry experience, I have contributed to numerous Academy Award-winning productions at some of the world’s leading studios, including Industrial Light &amp; Magic and DNEG. My work spans a diverse range of creative industries, including film, television, advertising, and video games.</p></div></header>
+<main class="w"><section id="films"><div class="head"><h2>Shows</h2></div><div class="reels">
+<div class="reel" tabindex="0" aria-label="Shows list, row 1"><button class="arrow prev" type="button" data-d="-1" aria-label="Previous shows, row 1">&#8249;</button><button class="arrow next" type="button" data-d="1" aria-label="Next shows, row 1">&#8250;</button><ul class="track">
+  <li class="film" data-wiki="The Last House"><div class="slot"><div class="ph"><span class="y">2026</span><strong>The Last House</strong><code>posters/the-last-house.jpg</code></div><img src="https://upload.wikimedia.org/wikipedia/en/b/b2/The_Last_House_poster.jpg" referrerpolicy="no-referrer" alt="Poster for The Last House" onerror="this.remove()"></div><h3>The Last House</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2026</span><strong>Spider-Man: Brand New Day</strong><code>posters/spider-man-brand-new-day.jpg</code></div><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Spider-Man_Brand_New_Day_poster.jpg/250px-Spider-Man_Brand_New_Day_poster.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" referrerpolicy="no-referrer" alt="Poster for Spider-Man: Brand New Day" onerror="this.remove()"></div><h3>Spider-Man: Brand New Day</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2026</span><strong>Masters of the Universe</strong><code>posters/masters-of-the-universe.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/12/241768/resized.jpg?1786853208" referrerpolicy="no-referrer" alt="Poster for Masters of the Universe" onerror="this.remove()"></div><h3>Masters of the Universe</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film" data-wiki="The Fantastic Four: First Steps"><div class="slot"><div class="ph"><span class="y">2025</span><strong>The Fantastic Four: First Steps</strong><code>posters/the-fantastic-four-first-steps.jpg</code></div><img src="https://upload.wikimedia.org/wikipedia/en/1/13/The_Fantastic_Four_First_Steps_poster.jpg" referrerpolicy="no-referrer" alt="Poster for The Fantastic Four: First Steps" onerror="this.remove()"></div><h3>The Fantastic Four: First Steps</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2025</span><strong>The Running Man</strong><code>posters/the-running-man.jpg</code></div><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/The_Running_Man_2025_poster.jpg/250px-The_Running_Man_2025_poster.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" referrerpolicy="no-referrer" alt="Poster for The Running Man" onerror="this.remove()"></div><h3>The Running Man</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2025</span><strong>The Lost Bus</strong><code>posters/the-lost-bus.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/22/440371/resized.jpg?1786939566" referrerpolicy="no-referrer" alt="Poster for The Lost Bus" onerror="this.remove()"></div><h3>The Lost Bus</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2025</span><strong>Jurassic World: Rebirth</strong><code>posters/jurassic-world-rebirth.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/22/440034/resized.jpg?1786939571" referrerpolicy="no-referrer" alt="Poster for Jurassic World: Rebirth" onerror="this.remove()"></div><h3>Jurassic World: Rebirth</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2025</span><strong>Mission: Impossible - The Final Reckoning</strong><code>posters/mission-impossible-the-final-reckoning.jpg</code></div><img src="https://posters.movieposterdb.com/25_12/2025/9603208/l_mission-impossible-the-final-reckoning-movie-poster_79c8ef15.jpeg?v=2" referrerpolicy="no-referrer" alt="Poster for Mission: Impossible - The Final Reckoning" onerror="this.remove()"></div><h3>Mission: Impossible - The Final Reckoning</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2024</span><strong>Venom: The Last Dance</strong><code>posters/venom-the-last-dance.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/21/427337/resized.jpg?1787026299" referrerpolicy="no-referrer" alt="Poster for Venom: The Last Dance" onerror="this.remove()"></div><h3>Venom: The Last Dance</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2024</span><strong>Gladiator II</strong><code>posters/gladiator-ii.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/21/432657/resized.jpg?1788063610" referrerpolicy="no-referrer" alt="Poster for Gladiator II" onerror="this.remove()"></div><h3>Gladiator II</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film" data-wiki="Transformers One"><div class="slot"><div class="ph"><span class="y">2024</span><strong>Transformers One</strong><code>posters/transformers-one.jpg</code></div><img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Transformers_One_Official_Poster.jpg" referrerpolicy="no-referrer" alt="Poster for Transformers One" onerror="this.remove()"></div><h3>Transformers One</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2023</span><strong>The Marvels</strong><code>posters/the-marvels.jpg</code></div><img src="https://posters.movieposterdb.com/23_11/2023/10676048/l_the-marvels-movie-poster_02e61453.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for The Marvels" onerror="this.remove()"></div><h3>The Marvels</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2023</span><strong>The Creator</strong><code>posters/the-creator.jpg</code></div><img src="https://posters.movieposterdb.com/23_08/2023/11858890/l_the-creator-movie-poster_822f734c.jpeg?v=2" referrerpolicy="no-referrer" alt="Poster for The Creator" onerror="this.remove()"></div><h3>The Creator</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2023</span><strong>Ant-Man and the Wasp: Quantumania</strong><code>posters/ant-man-and-the-wasp-quantumania.jpg</code></div><img src="https://posters.movieposterdb.com/23_01/2023/10954600/l_ant-man-and-the-wasp-quantumania-movie-poster_cf7aa811.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Ant-Man and the Wasp: Quantumania" onerror="this.remove()"></div><h3>Ant-Man and the Wasp: Quantumania</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2022</span><strong>Jurassic World: Dominion</strong><code>posters/jurassic-world-dominion.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/20/401505/resized.jpg?1786939587" referrerpolicy="no-referrer" alt="Poster for Jurassic World: Dominion" onerror="this.remove()"></div><h3>Jurassic World: Dominion</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2022</span><strong>Doctor Strange in the Multiverse of Madness</strong><code>posters/doctor-strange-in-the-multiverse-of-madness.jpg</code></div><img src="https://posters.movieposterdb.com/22_04/2/9419884/l_9419884_6243befd.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Doctor Strange in the Multiverse of Madness" onerror="this.remove()"></div><h3>Doctor Strange in the Multiverse of Madness</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2022</span><strong>The Batman</strong><code>posters/the-batman.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/20/408475/resized.jpg?1786853146" referrerpolicy="no-referrer" alt="Poster for The Batman" onerror="this.remove()"></div><h3>The Batman</h3><p>Senior Visual Effects Modeler · ILM London</p></li>
+</ul></div>
+
+<div class="reel" tabindex="0" aria-label="Shows list, row 2"><button class="arrow prev" type="button" data-d="-1" aria-label="Previous shows, row 2">&#8249;</button><button class="arrow next" type="button" data-d="1" aria-label="Next shows, row 2">&#8250;</button><ul class="track">
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2021</span><strong>Eternals</strong><code>posters/eternals.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/19/399280/resized.jpg?1787199020" referrerpolicy="no-referrer" alt="Poster for Eternals" onerror="this.remove()"></div><h3>Eternals</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2019</span><strong>Star Wars: Episode IX - The Rise of Skywalker</strong><code>posters/star-wars-episode-ix-the-rise-of-skywalker.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/214011/resized.jpg?1787026266" referrerpolicy="no-referrer" alt="Poster for Star Wars: Episode IX - The Rise of Skywalker" onerror="this.remove()"></div><h3>Star Wars: Episode IX - The Rise of Skywalker</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2019</span><strong>Aladdin</strong><code>posters/aladdin.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/19/388593/resized.jpg?1787026735" referrerpolicy="no-referrer" alt="Poster for Aladdin" onerror="this.remove()"></div><h3>Aladdin</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2018</span><strong>Ready Player One</strong><code>posters/ready-player-one.jpg</code></div><img src="https://posters.movieposterdb.com/20_06/2018/1677720/l_1677720_376c9e0b.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Ready Player One" onerror="this.remove()"></div><h3>Ready Player One</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2017</span><strong>Star Wars: Episode VIII - The Last Jedi</strong><code>posters/star-wars-episode-viii-the-last-jedi.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/214010/resized.jpg?1787026157" referrerpolicy="no-referrer" alt="Poster for Star Wars: Episode VIII - The Last Jedi" onerror="this.remove()"></div><h3>Star Wars: Episode VIII - The Last Jedi</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2017</span><strong>Transformers: The Last Knight</strong><code>posters/transformers-the-last-knight.jpg</code></div><img src="https://posters.movieposterdb.com/22_07/2017/3371366/l_3371366_47760cc1.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Transformers: The Last Knight" onerror="this.remove()"></div><h3>Transformers: The Last Knight</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2017</span><strong>Life</strong><code>posters/life.jpg</code></div><img src="https://posters.movieposterdb.com/21_04/2017/5442430/l_5442430_65544e4b.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Life" onerror="this.remove()"></div><h3>Life</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2016</span><strong>Doctor Strange</strong><code>posters/doctor-strange.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/216544/resized.jpg?1786939614" referrerpolicy="no-referrer" alt="Poster for Doctor Strange" onerror="this.remove()"></div><h3>Doctor Strange</h3><p>Senior Visual Effects Modeler · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2015</span><strong>Star Wars: Episode VII - The Force Awakens</strong><code>posters/star-wars-episode-vii-the-force-awakens.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/214009/resized.jpg?1787026251" referrerpolicy="no-referrer" alt="Poster for Star Wars: Episode VII - The Force Awakens" onerror="this.remove()"></div><h3>Star Wars: Episode VII - The Force Awakens</h3><p>Senior Generalist · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2015</span><strong>Spectre</strong><code>posters/spectre.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/12/250813/resized.jpg?1787026747" referrerpolicy="no-referrer" alt="Poster for Spectre" onerror="this.remove()"></div><h3>Spectre</h3><p>Senior Generalist · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2015</span><strong>Ant-Man</strong><code>posters/ant-man.jpg</code></div><img src="https://posters.movieposterdb.com/15_10/2015/478970/l_70eb401e.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Ant-Man" onerror="this.remove()"></div><h3>Ant-Man</h3><p>Senior Generalist · ILM</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2015</span><strong>Avengers: Age of Ultron</strong><code>posters/avengers-age-of-ultron.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/13/263992/resized.jpg?1786853173" referrerpolicy="no-referrer" alt="Poster for Avengers: Age of Ultron" onerror="this.remove()"></div><h3>Avengers: Age of Ultron</h3><p>Senior Generalist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2015</span><strong>Insurgent</strong><code>posters/insurgent.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/13/270160/resized.jpg?1787026455" referrerpolicy="no-referrer" alt="Poster for Insurgent" onerror="this.remove()"></div><h3>Insurgent</h3><p>Senior modeller · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2014</span><strong>Interstellar</strong><code>posters/interstellar.jpg</code></div><img src="https://posters.movieposterdb.com/15_05/2014/816692/l_816692_a75f9a01.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Interstellar" onerror="this.remove()"></div><h3>Interstellar</h3><p>Technical director · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2014</span><strong>Hercules</strong><code>posters/hercules.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/13/262690/resized.jpg?1786853176" referrerpolicy="no-referrer" alt="Poster for Hercules" onerror="this.remove()"></div><h3>Hercules</h3><p>Senior Generalist · DNEG</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2014</span><strong>Godzilla</strong><code>posters/godzilla.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/215698/resized.jpg?1786853180" referrerpolicy="no-referrer" alt="Poster for Godzilla" onerror="this.remove()"></div><h3>Godzilla</h3><p>Senior Generalist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2013</span><strong>Captain Phillips</strong><code>posters/captain-phillips.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/11/238055/resized.jpg?1788069503" referrerpolicy="no-referrer" alt="Poster for Captain Phillips" onerror="this.remove()"></div><h3>Captain Phillips</h3><p>Senior Generalist · Double Negative</p></li>
+</ul></div>
+
+<div class="reel" tabindex="0" aria-label="Shows list, row 3"><button class="arrow prev" type="button" data-d="-1" aria-label="Previous shows, row 3">&#8249;</button><button class="arrow next" type="button" data-d="1" aria-label="Next shows, row 3">&#8250;</button><ul class="track">
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2013</span><strong>Fast &amp; Furious 6</strong><code>posters/fast-furious-6.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/215603/resized.jpg?1787026796" referrerpolicy="no-referrer" alt="Poster for Fast &amp; Furious 6" onerror="this.remove()"></div><h3>Fast &amp; Furious 6</h3><p>Senior Generalist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2012</span><strong>Skyfall</strong><code>posters/skyfall.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/215033/resized.jpg?1787285471" referrerpolicy="no-referrer" alt="Poster for Skyfall" onerror="this.remove()"></div><h3>Skyfall</h3><p>Visual effects technical director · DNEG</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2012</span><strong>Total Recall</strong><code>posters/total-recall.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/12/252472/resized.jpg?1787026209" referrerpolicy="no-referrer" alt="Poster for Total Recall" onerror="this.remove()"></div><h3>Total Recall</h3><p>Texture artist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2012</span><strong>The Dark Knight Rises</strong><code>posters/the-dark-knight-rises.jpg</code></div><img src="https://posters.movieposterdb.com/12_05/2012/1345836/l_1345836_303dd3ff.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for The Dark Knight Rises" onerror="this.remove()"></div><h3>The Dark Knight Rises</h3><p>Senior Generalist · DNEG</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2012</span><strong>John Carter</strong><code>posters/john-carter.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/11/236429/resized.jpg?1786853196" referrerpolicy="no-referrer" alt="Poster for John Carter" onerror="this.remove()"></div><h3>John Carter</h3><p>Senior Generalist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2011</span><strong>Paul</strong><code>posters/paul.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/215524/resized.jpg?1788063729" referrerpolicy="no-referrer" alt="Poster for Paul" onerror="this.remove()"></div><h3>Paul</h3><p>Texture artist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2010</span><strong>Inception</strong><code>posters/inception.jpg</code></div><img src="https://posters.movieposterdb.com/10_06/2010/1375666/l_1375666_0b163ca8.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Inception" onerror="this.remove()"></div><h3>Inception</h3><p>Senior Generalist · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2010</span><strong>Green Zone</strong><code>posters/green-zone.jpg</code></div><img src="https://posters.movieposterdb.com/10_07/2010/947810/l_947810_41488a74.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Green Zone" onerror="this.remove()"></div><h3>Green Zone</h3><p>Lighting technical director · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2009</span><strong>Lesbian Vampire Killers</strong><code>posters/lesbian-vampire-killers.jpg</code></div><img src="https://posters.movieposterdb.com/08_12/2009/1020885/l_1020885_865b4bcf.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Lesbian Vampire Killers" onerror="this.remove()"></div><h3>Lesbian Vampire Killers</h3><p>3D artist · Rushes Film &amp; TV</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2009</span><strong>Fast &amp; Furious</strong><code>posters/fast-furious.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/10/215406/resized.jpg?1787803735" referrerpolicy="no-referrer" alt="Poster for Fast &amp; Furious" onerror="this.remove()"></div><h3>Fast &amp; Furious</h3><p>Technical director · Double Negative</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2008</span><strong>Telstar: The Joe Meek Story</strong><code>posters/telstar-the-joe-meek-story.jpg</code></div><img src="https://m.media-amazon.com/images/M/MV5BNmRhZDdhODQtYzQ0NS00OTZhLWE0NjgtNWRiZDI0MDA3ZmIzXkEyXkFqcGc@._V1_.jpg" referrerpolicy="no-referrer" alt="Poster for Telstar: The Joe Meek Story" onerror="this.remove()"></div><h3>Telstar: The Joe Meek Story</h3><p>3D artist · Rushes Postproduction</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2008</span><strong>RocknRolla</strong><code>posters/rocknrolla.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/12/242437/resized.jpg?1788066909" referrerpolicy="no-referrer" alt="Poster for RocknRolla" onerror="this.remove()"></div><h3>RocknRolla</h3><p>CG artist · Rushes post-production</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2008</span><strong>The Disappeared</strong><code>posters/the-disappeared.jpg</code></div><img src="https://posters.movieposterdb.com/09_06/2008/1094295/l_1094295_72fac688.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for The Disappeared" onerror="this.remove()"></div><h3>The Disappeared</h3><p>Animator · Rushes Post Production</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2008</span><strong>Made of Honour</strong><code>posters/made-of-honour.jpg</code></div><img src="https://posters.movieposterdb.com/11_10/2008/866439/l_866439_5d42dc60.jpg?v=2" referrerpolicy="no-referrer" alt="Poster for Made of Honour" onerror="this.remove()"></div><h3>Made of Honour</h3><p>Titles animator</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2007</span><strong>Exodus</strong><code>posters/exodus.jpg</code></div><img src="https://upload.wikimedia.org/wikipedia/en/f/f0/Exodus_2007_British_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" referrerpolicy="no-referrer" alt="Poster for Exodus" onerror="this.remove()"></div><h3>Exodus</h3><p>Digital compositor, digital effects artist</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2006</span><strong>Red Road</strong><code>posters/red-road.jpg</code></div><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRur3Pi0BS0R4dnblVEAkmYDegRFXCGORn4YQMxHim9UQ&s=10" referrerpolicy="no-referrer" alt="Poster for Red Road" onerror="this.remove()"></div><h3>Red Road</h3><p>Compositor · Rushes Post Production</p></li>
+  <li class="film"><div class="slot"><div class="ph"><span class="y">2006</span><strong>The Last Drop</strong><code>posters/the-last-drop.jpg</code></div><img src="https://s3.amazonaws.com/zerply-experience-avatars/16/323138/resized.jpg?1788063063" referrerpolicy="no-referrer" alt="Poster for The Last Drop" onerror="this.remove()"></div><h3>The Last Drop</h3><p>CG artist · Rushes Post Production</p></li>
+</ul></div>
+</div></section>
+<section id="more"><h2>Episodic</h2><ul class="studios"><li>The Acolyte</li><li>Andor</li><li>Brave New World</li><li>The Mandalorian</li><li>Blood Detectives</li><li>Airlock, or How to Say Goodbye in Space</li><li>Sharpe</li><li>Rome</li><li>Newborn</li></ul></section><section id="studios"><h2>Studios</h2><ul class="studios"><li><span>Industrial Light &amp; Magic</span><img src="logos/industrial-light-magic.png" alt="Industrial Light &amp; Magic" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Double Negative</span><img src="logos/double-negative.png" alt="Double Negative" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Rushes</span><img src="logos/rushes.png" alt="Rushes" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Zombie Flesh Eaters</span><img src="logos/zombie-flesh-eaters.png" alt="Zombie Flesh Eaters" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Golden Square</span><img src="logos/golden-square.png" alt="Golden Square" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Steam</span><img src="logos/steam.png" alt="Steam" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Atlantic Productions</span></li><li><span>ZooFX</span><img src="logos/zoofx.png" alt="ZooFX" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Liquid TV</span><img src="logos/liquid-tv.png" alt="Liquid TV" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li><li><span>Criterion Studios</span><img src="logos/criterion-studios.png" alt="Criterion Studios" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></li></ul></section><section id="skills"><h2>Skills</h2><ul class="skills"><li>Maya</li><li>ZBrush</li><li>Nuke</li><li>Photoshop</li><li>DaVinci Resolve</li></ul></section></main>
+<script>
+(function scrollBlur(){
+  // Parts leaving through the top, or still waiting below the fold, are blurred and faded; they sharpen as they reach the middle of the screen.
+  const items=[...document.querySelectorAll('section>h2,section>.head,.reel,.studios,.skills')];
+  const NAV=100,MAXBLUR=14;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const ease=t=>t*t*(3-2*t);
+  // Hero text is split into letters. Scrolling down wipes each line away right to left, letter by letter, one line after another from top to bottom; scrolling up brings them back.
+  const chars=[];
+  (function split(){
+    const hero=document.querySelector('.hero .w');
+    for(const box of hero.querySelectorAll('h1,p')){
+      const label=document.createElement('span');label.className='sr';label.textContent=box.textContent.replace(/\s+/g,' ').trim();
+      const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      for(const n of nodes){
+        if(!n.nodeValue.trim())continue;
+        const frag=document.createDocumentFragment();
+        for(const tok of n.nodeValue.split(/(\s+)/)){
+          if(!tok)continue;
+          if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(' '));continue}
+          const w=document.createElement('span');w.className='wd';w.setAttribute('aria-hidden','true');
+          for(const c of tok){const k=document.createElement('span');k.className='ch';k.textContent=c;w.appendChild(k);chars.push(k)}
+          frag.appendChild(w);
+        }
+        n.replaceWith(frag);
+      }
+      box.appendChild(label);
+    }
+  })();
+  const WIN=10,DRIFT=.125,JSDRIFT=!(window.CSS&&CSS.supports&&CSS.supports("animation-timeline","scroll()")),state=new Array(chars.length).fill(-1);
+  const heroText=document.querySelector('.hero .w'),order=new Array(chars.length).fill(0);
+  function layout(){
+    // Group letters into the lines they currently sit on; within a line the rightmost letter goes first.
+    const groups=[];let top=null;
+    chars.forEach((c,i)=>{const y=c.offsetTop;if(top===null||Math.abs(y-top)>4){groups.push([]);top=y}groups[groups.length-1].push(i)});
+    let base=0;
+    for(const g of groups){g.forEach((idx,pos)=>{order[idx]=base+(g.length-1-pos)});base+=g.length}
+    state.fill(-1);
+  }
+  layout();
+  let ticking=false;
+  function update(){
+    ticking=false;
+    if(JSDRIFT)heroText.style.transform='translateY('+Math.min(scrollY*DRIFT,innerHeight*.08,64).toFixed(1)+'px)';
+    const N=chars.length,t=clamp((scrollY-innerHeight*.08)/(innerHeight*.56))*(N+WIN);
+    for(let i=0;i<N;i++){
+      const q=clamp((t-order[i])/WIN);
+      if(q===state[i])continue;state[i]=q;
+      const st=chars[i].style;
+      st.opacity=q<=0?'':(1-q).toFixed(3);
+    }
+    // Poster rows darken as they travel up the screen, and brighten again on the way back down.
+    for(const row of document.querySelectorAll('.reel')){
+      const d=ease(clamp((innerHeight*.3-row.getBoundingClientRect().top)/(innerHeight*.45)));
+      row.style.setProperty('--dim',(1-.75*d).toFixed(3));
+    }
+    const H=innerHeight,topZone=H*.18,botZone=Math.min(H*.12,80);
+    for(const el of items){
+      const r=el.getBoundingClientRect();
+      const p=ease(Math.min(clamp((r.bottom-NAV)/topZone),clamp((H-r.top)/botZone)));
+      if(p>=.995){if(el.style.filter||el.style.opacity){el.style.filter='';el.style.opacity=''}}
+      else{el.style.opacity=p.toFixed(3);el.style.filter='blur('+((1-p)*MAXBLUR).toFixed(1)+'px)'}
+    }
+  }
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('load',req);
+  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();update()},120)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();update()});
+  update();
+})();
+</script>
+<script>
+(function wipeFallback(){
+  const hs=[...document.querySelectorAll('h2')];
+  if(!document.documentElement.classList.contains('wipe-js')||!('IntersectionObserver' in window)){document.documentElement.classList.remove('wipe-js');return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.6});
+  hs.forEach(h=>io.observe(h));
+})();
+</script>
+<script>
+(function frameGlow(){
+  for(const film of document.querySelectorAll('.film')){
+    const box=document.createElement('span');box.className='frameglow';box.setAttribute('aria-hidden','true');
+    box.appendChild(document.createElement('b')).appendChild(document.createElement('u'));
+    film.appendChild(box);
+  }
+})();
+</script>
+<script>
+(function page(){
+  const nav=document.querySelector('nav'), onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // Film rows advance a page at a time and always rest on whole posters.
+  const rows=[...document.querySelectorAll('.reel')], calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function move(r,dir){const t=r.querySelector('.track'),max=t.scrollWidth-t.clientWidth,cs=getComputedStyle(t),step=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+parseFloat(cs.columnGap);
+    const x=Math.max(0,Math.min(max,t.scrollLeft+dir*step));
+    t.scrollTo({left:x,behavior:calm?'auto':'smooth'})}
+  function sync(r){const t=r.querySelector('.track'),max=t.scrollWidth-t.clientWidth;
+    r.querySelector('.prev').disabled=t.scrollLeft<=4;r.querySelector('.next').disabled=t.scrollLeft>=max-4}
+  // Hovering an arrow glides the posters; leaving it (or reaching the row's end) eases them onto a whole poster.
+  function glide(r,k){const t=r.querySelector('.track'),dir=+k.dataset.d,SPEED=0.6,RAMP=140,SETTLE=420;
+    let raf=0,last=0,pos=0,vel=0,mode='',s0=0,s1=0,st=0;
+    const maxS=()=>t.scrollWidth-t.clientWidth;
+    const pitch=()=>{const f=t.querySelectorAll('.film');return f.length>1?f[1].offsetLeft-f[0].offsetLeft:t.clientWidth};
+    const put=x=>{pos=Math.max(0,Math.min(maxS(),x));t.scrollLeft=pos;sync(r)};
+    const done=()=>{cancelAnimationFrame(raf);mode='';vel=0;t.classList.remove('gliding');sync(r)};
+    const settle=()=>{const p=pitch(),m=maxS();s0=pos;s1=Math.max(0,Math.min(m,Math.round(pos/p)*p));
+      if(Math.abs(s1-s0)<.5){put(s1);done();return}
+      mode='settle';st=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+    function tick(ts){
+      if(mode==='glide'){const dt=last?Math.min(ts-last,50):16;last=ts;
+        vel+=(dir*SPEED-vel)*(1-Math.exp(-dt/RAMP));            // ease up to cruising speed
+        put(pos+vel*dt);
+        if((dir<0&&pos<=0)||(dir>0&&pos>=maxS()-.5)){put(dir<0?0:maxS());done();return}
+        raf=requestAnimationFrame(tick)}
+      else if(mode==='settle'){st=st||ts;const u=Math.min((ts-st)/SETTLE,1),e=1-Math.pow(1-u,3);
+        put(s0+(s1-s0)*e);
+        if(u>=1){put(s1);done();return}
+        raf=requestAnimationFrame(tick)}}
+    const start=()=>{if(k.disabled)return;cancelAnimationFrame(raf);pos=t.scrollLeft;vel=0;last=0;
+      t.classList.add('gliding');mode='glide';raf=requestAnimationFrame(tick)};
+    const stop=()=>{if(mode==='glide')settle();else if(mode==='')sync(r)};
+    k.addEventListener('mouseenter',start);k.addEventListener('mouseleave',stop);k.addEventListener('blur',stop);
+    k.addEventListener('mousedown',done)}
+  rows.forEach(r=>{r.querySelectorAll('.arrow').forEach(k=>{k.onclick=()=>move(r,+k.dataset.d);if(matchMedia('(any-hover:hover)').matches)glide(r,k)});
+    r.querySelector('.track').addEventListener('scroll',()=>sync(r),{passive:true});sync(r)});
+  addEventListener('resize',()=>rows.forEach(sync));addEventListener('load',()=>rows.forEach(sync));
+})();
+</script>
+<script>
+(function loadFilmPosters() {
+  const films = [...document.querySelectorAll('.film')];
+  const titleToFilms = new Map();
+  for (const film of films) {
+    const title = (film.dataset.wiki || film.querySelector('h3')?.textContent || '').trim();
+    if (!title) continue;
+    const key = title.toLocaleLowerCase();
+    if (!titleToFilms.has(key)) titleToFilms.set(key, []);
+    titleToFilms.get(key).push(film);
+  }
+  const titles = [...titleToFilms.keys()];
+
+  function requestBatch(batch, batchNumber) {
+    return new Promise(resolve => {
+      const callbackName = '__filmPosterCallback' + batchNumber;
+      const script = document.createElement('script');
+      const params = new URLSearchParams({
+        action: 'query', prop: 'pageimages', piprop: 'thumbnail',
+        pithumbsize: '600', redirects: '1', titles: batch.join('|'),
+        format: 'json', callback: callbackName
+      });
+      const finish = () => {
+        delete window[callbackName];
+        script.remove();
+        resolve();
+      };
+      window[callbackName] = data => {
+        for (const page of Object.values(data?.query?.pages || {})) {
+          const key = (page.title || '').toLocaleLowerCase();
+          const image = page.thumbnail;
+          if (!titleToFilms.has(key) || !image?.source || !image.width || !image.height) continue;
+          if (image.height / image.width < 1.25) continue;
+          for (const film of titleToFilms.get(key)) {
+            const img = film.querySelector('.slot img');
+            if (!img || img.getAttribute('src')?.startsWith('http')) continue;
+            img.src = image.source;
+            img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            img.alt = 'Film poster for ' + page.title;
+            img.onerror = () => img.remove();
+          }
+        }
+        finish();
+      };
+      script.onerror = finish;
+      script.src = 'https://en.wikipedia.org/w/api.php?' + params.toString();
+      document.head.appendChild(script);
+    });
+  }
+
+  (async () => {
+    for (let i = 0; i < titles.length; i += 40) {
+      await requestBatch(titles.slice(i, i + 40), i / 40);
+    }
+  })();
+})();
+</script>
+<script>
+(function posterZoom(){
+  // Phones only (including phones held sideways). Tap a poster to enlarge it; tap off it, or the cross, to close.
+  const phone=matchMedia('(max-width:720px), (pointer:coarse) and (max-height:500px)');
+  if(!window.HTMLDialogElement)return;
+  const box=document.createElement('dialog');box.className='zoom';document.body.appendChild(box);
+  document.addEventListener('click',e=>{
+    const slot=e.target.closest('.film .slot');
+    if(!slot||!phone.matches||box.open)return;
+    const film=slot.closest('.film'),shut=document.createElement('button');
+    shut.type='button';shut.textContent='\u00d7';shut.setAttribute('aria-label','Close poster');shut.onclick=()=>box.close();
+    box.replaceChildren(shut,slot.cloneNode(true),film.querySelector('h3').cloneNode(true),film.querySelector('p').cloneNode(true));
+    const img=box.querySelector('img');if(img){img.loading='eager';img.onerror=()=>img.remove()}
+    box.setAttribute('aria-label',film.querySelector('h3').textContent);
+    box.showModal();
+  });
+  // A tap on the darkened surround lands on the dialog itself.
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  phone.addEventListener('change',()=>{if(!phone.matches&&box.open)box.close()});
+})();
+</script>
+</body></html>
